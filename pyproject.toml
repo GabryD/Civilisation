@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "civilisation"
+version = "0.1.0"
+description = "AI-driven civilisation simulation with video pipeline and scenario chatbot"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "pygame-ce>=2.5.0",
+    "pygame-gui>=0.6.9",
+    "numpy>=1.26.0",
+    "opensimplex>=0.4.5",
+    "jsonschema>=4.21.0",
+    "httpx>=0.27.0",
+    "torch>=2.1.0",
+    "stable-baselines3>=2.3.0",
+    "sqlalchemy>=2.0.0",
+    "matplotlib>=3.8.0",
+    "plotly>=5.18.0",
+]
+
+[project.scripts]
+civilisation = "civilisation.main:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

@@ -1,0 +1,56 @@
+{
+  "name": "WW2 Germany Industrial",
+  "world": {
+    "seed": 42,
+    "width": 2000,
+    "height": 2000
+  },
+  "time": {
+    "tick_unit": "month",
+    "duration_years": 100
+  },
+  "civilizations": [
+    {
+      "name": "Germany",
+      "population": 80000000,
+      "intelligence": 85,
+      "era": "ww2",
+      "modifiers": {
+        "industrial_output": 2.0
+      }
+    },
+    {
+      "name": "Allied Powers",
+      "population": 120000000,
+      "intelligence": 82,
+      "era": "ww2",
+      "modifiers": {}
+    }
+  ],
+  "global_modifiers": {
+    "disease_rate": 1.0,
+    "climate_stability": 0.8
+  },
+  "scripted_events": [
+    {
+      "year": 39,
+      "type": "war_declare",
+      "target": "civ_1",
+      "description": "Year 39 — Germany declares war (1939)"
+    }
+  ],
+  "victory_conditions": [
+    { "type": "reach_era", "era": "modern" }
+  ],
+  "video": {
+    "camera_mode": "auto",
+    "keyframes": [
+      { "year": 39, "action": "pan_to", "civ": 0 }
+    ],
+    "overlay_style": "documentary",
+    "output_path": "output/videos/ww2_germany.mp4",
+    "width": 1280,
+    "height": 720,
+    "fps": 30
+  }
+}

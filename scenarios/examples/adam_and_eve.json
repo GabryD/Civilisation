@@ -1,0 +1,40 @@
+{
+  "name": "Adam and Eve",
+  "mode": "genesis",
+  "world": {
+    "seed": 1001,
+    "width": 2000,
+    "height": 2000
+  },
+  "time": {
+    "tick_unit": "year",
+    "duration_years": 1000
+  },
+  "civilizations": [
+    {
+      "name": "First People",
+      "population": 2,
+      "intelligence": 5,
+      "era": "stone_age",
+      "modifiers": {}
+    }
+  ],
+  "global_modifiers": {
+    "disease_rate": 0.5,
+    "climate_stability": 1.0,
+    "resource_richness": 1.2
+  },
+  "scripted_events": [],
+  "victory_conditions": [
+    { "type": "survive_years", "years": 1000 }
+  ],
+  "video": {
+    "camera_mode": "auto",
+    "keyframes": [],
+    "overlay_style": "youtube",
+    "output_path": "output/videos/adam_and_eve.mp4",
+    "width": 1280,
+    "height": 720,
+    "fps": 30
+  }
+}

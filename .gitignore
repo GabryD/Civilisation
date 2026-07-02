@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+output/videos/*.mp4
+output/scenarios/*.json
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/

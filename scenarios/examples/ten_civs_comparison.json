@@ -1,0 +1,42 @@
+{
+  "name": "Ten Civilisations Comparison",
+  "world": {
+    "seed": 7777,
+    "width": 2000,
+    "height": 2000
+  },
+  "time": {
+    "tick_unit": "year",
+    "duration_years": 500
+  },
+  "civilizations": [
+    { "name": "Alpha", "population": 100, "intelligence": 10, "era": "stone_age", "modifiers": { "food_bonus": 1.5 } },
+    { "name": "Beta", "population": 100, "intelligence": 10, "era": "stone_age", "modifiers": { "military_bonus": 1.5 } },
+    { "name": "Gamma", "population": 100, "intelligence": 15, "era": "tribal", "modifiers": {} },
+    { "name": "Delta", "population": 100, "intelligence": 10, "era": "stone_age", "modifiers": { "tech_bonus": 1.5 } },
+    { "name": "Epsilon", "population": 100, "intelligence": 10, "era": "stone_age", "modifiers": {} },
+    { "name": "Zeta", "population": 100, "intelligence": 20, "era": "tribal", "modifiers": { "trade_bonus": 1.5 } },
+    { "name": "Eta", "population": 100, "intelligence": 10, "era": "stone_age", "modifiers": {} },
+    { "name": "Theta", "population": 100, "intelligence": 25, "era": "ancient", "modifiers": { "bronze_start": 1.0 } },
+    { "name": "Iota", "population": 100, "intelligence": 10, "era": "stone_age", "modifiers": {} },
+    { "name": "Kappa", "population": 100, "intelligence": 10, "era": "stone_age", "modifiers": { "climate_resist": 1.5 } }
+  ],
+  "global_modifiers": {
+    "disease_rate": 1.0,
+    "climate_stability": 0.9,
+    "resource_richness": 1.0
+  },
+  "scripted_events": [],
+  "victory_conditions": [
+    { "type": "last_standing" }
+  ],
+  "video": {
+    "camera_mode": "auto",
+    "keyframes": [],
+    "overlay_style": "youtube",
+    "output_path": "output/videos/ten_civs.mp4",
+    "width": 1920,
+    "height": 1080,
+    "fps": 30
+  }
+}

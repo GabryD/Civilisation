@@ -1,0 +1,652 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--font-sans); color: var(--color-text-primary); background: transparent; }
+
+.nav { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 20px; padding: 12px 0 16px; border-bottom: 0.5px solid var(--color-border-tertiary); }
+.nav-btn { padding: 6px 14px; font-size: 12px; font-weight: 500; border: 0.5px solid var(--color-border-secondary); border-radius: 20px; cursor: pointer; background: transparent; color: var(--color-text-secondary); transition: all 0.15s; }
+.nav-btn:hover { background: var(--color-background-secondary); color: var(--color-text-primary); }
+.nav-btn.active { background: var(--color-text-primary); color: var(--color-background-primary); border-color: var(--color-text-primary); }
+
+.panel { display: none; }
+.panel.active { display: block; }
+
+.section-label { font-size: 11px; font-weight: 500; letter-spacing: 0.08em; color: var(--color-text-tertiary); text-transform: uppercase; margin-bottom: 12px; }
+
+.card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 16px 20px; margin-bottom: 12px; }
+.card h3 { font-size: 14px; font-weight: 500; margin-bottom: 6px; }
+.card p, .card li { font-size: 13px; color: var(--color-text-secondary); line-height: 1.6; }
+.card ul { padding-left: 16px; }
+.card ul li { margin-bottom: 3px; }
+
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+
+.badge { display: inline-block; font-size: 11px; font-weight: 500; padding: 2px 8px; border-radius: 10px; margin-bottom: 8px; }
+.badge-purple { background: #EEEDFE; color: #3C3489; }
+.badge-teal { background: #E1F5EE; color: #085041; }
+.badge-amber { background: #FAEEDA; color: #633806; }
+.badge-coral { background: #FAECE7; color: #4A1B0C; }
+.badge-blue { background: #E6F1FB; color: #0C447C; }
+.badge-green { background: #EAF3DE; color: #27500A; }
+.badge-gray { background: #F1EFE8; color: #444441; }
+.badge-pink { background: #FBEAF0; color: #4B1528; }
+
+@media (prefers-color-scheme: dark) {
+  .badge-purple { background: #3C3489; color: #CECBF6; }
+  .badge-teal { background: #085041; color: #9FE1CB; }
+  .badge-amber { background: #633806; color: #FAC775; }
+  .badge-coral { background: #4A1B0C; color: #F5C4B3; }
+  .badge-blue { background: #0C447C; color: #B5D4F4; }
+  .badge-green { background: #27500A; color: #C0DD97; }
+  .badge-gray { background: #444441; color: #D3D1C7; }
+  .badge-pink { background: #4B1528; color: #F4C0D1; }
+}
+
+.phase { border-left: 3px solid var(--color-border-secondary); padding-left: 16px; margin-bottom: 20px; }
+.phase-num { font-size: 11px; font-weight: 500; color: var(--color-text-tertiary); margin-bottom: 4px; }
+.phase h3 { font-size: 15px; font-weight: 500; margin-bottom: 6px; }
+.phase p { font-size: 13px; color: var(--color-text-secondary); line-height: 1.6; margin-bottom: 6px; }
+.phase ul { padding-left: 16px; }
+.phase ul li { font-size: 13px; color: var(--color-text-secondary); margin-bottom: 3px; line-height: 1.5; }
+
+.stack-row { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 0.5px solid var(--color-border-tertiary); }
+.stack-row:last-child { border-bottom: none; }
+.stack-label { font-size: 13px; font-weight: 500; min-width: 140px; }
+.stack-detail { font-size: 12px; color: var(--color-text-secondary); flex: 1; }
+.stack-why { font-size: 11px; color: var(--color-text-tertiary); min-width: 180px; text-align: right; }
+
+.warn { background: var(--color-background-warning); border: 0.5px solid var(--color-border-warning); border-radius: var(--border-radius-md); padding: 10px 14px; margin-top: 12px; font-size: 13px; color: var(--color-text-warning); }
+.info { background: var(--color-background-info); border: 0.5px solid var(--color-border-info); border-radius: var(--border-radius-md); padding: 10px 14px; margin-top: 12px; font-size: 13px; color: var(--color-text-info); }
+
+.ask-btn { display: inline-block; margin-top: 10px; padding: 6px 14px; font-size: 12px; border: 0.5px solid var(--color-border-secondary); border-radius: var(--border-radius-md); cursor: pointer; background: transparent; color: var(--color-text-secondary); }
+.ask-btn:hover { background: var(--color-background-secondary); }
+
+.timeline { position: relative; padding-left: 24px; }
+.timeline::before { content: ''; position: absolute; left: 7px; top: 8px; bottom: 8px; width: 1px; background: var(--color-border-secondary); }
+.t-item { position: relative; margin-bottom: 20px; }
+.t-item::before { content: ''; position: absolute; left: -20px; top: 4px; width: 8px; height: 8px; border-radius: 50%; background: var(--color-text-tertiary); border: 2px solid var(--color-background-primary); }
+.t-item h4 { font-size: 13px; font-weight: 500; margin-bottom: 4px; }
+.t-item p { font-size: 12px; color: var(--color-text-secondary); line-height: 1.5; }
+
+h2 { font-size: 18px; font-weight: 500; margin-bottom: 6px; }
+.subtitle { font-size: 13px; color: var(--color-text-secondary); margin-bottom: 20px; line-height: 1.6; }
+</style>
+</head>
+<body>
+<div style="padding: 16px 0 0">
+
+<div class="nav">
+  <button class="nav-btn active" onclick="show('overview')">Overview</button>
+  <button class="nav-btn" onclick="show('worldgen')">World generation</button>
+  <button class="nav-btn" onclick="show('agents')">Agent AI</button>
+  <button class="nav-btn" onclick="show('systems')">Civilisation systems</button>
+  <button class="nav-btn" onclick="show('simulation')">Simulation engine</button>
+  <button class="nav-btn" onclick="show('video')">Video pipeline</button>
+  <button class="nav-btn" onclick="show('chatbot')">Scenario chatbot</button>
+  <button class="nav-btn" onclick="show('stack')">Tech stack</button>
+  <button class="nav-btn" onclick="show('phases')">Build phases</button>
+</div>
+
+<!-- OVERVIEW -->
+<div id="panel-overview" class="panel active">
+  <h2>Civilisation AI Simulator — master plan</h2>
+  <p class="subtitle">A full-stack simulation engine for generating, running, and recording AI-driven civilisation scenarios over 1,000+ simulated years. Designed for RTX 3070 + 48 GB RAM.</p>
+
+  <div class="section-label">Core pillars</div>
+  <div class="grid3">
+    <div class="card">
+      <span class="badge badge-blue">Pillar 1</span>
+      <h3>World generation</h3>
+      <p>Procedural terrain, biomes, resources, climate zones. Seeded so simulations are fully reproducible.</p>
+    </div>
+    <div class="card">
+      <span class="badge badge-purple">Pillar 2</span>
+      <h3>Agent AI</h3>
+      <p>Hybrid system: rule-based mass population + neural net leaders/factions. Intelligence meter scales era.</p>
+    </div>
+    <div class="card">
+      <span class="badge badge-teal">Pillar 3</span>
+      <h3>Civilisation systems</h3>
+      <p>Full simulation stack: food, population, tech, war, trade, culture, disease, climate, religion.</p>
+    </div>
+    <div class="card">
+      <span class="badge badge-amber">Pillar 4</span>
+      <h3>Simulation engine</h3>
+      <p>Tick-based or real-time. Parallel batch runs for "1,000 simulations from Adam & Eve" scenarios.</p>
+    </div>
+    <div class="card">
+      <span class="badge badge-coral">Pillar 5</span>
+      <h3>Video pipeline</h3>
+      <p>Automated recording, camera logic, overlay rendering, scenario comparison exports.</p>
+    </div>
+    <div class="card">
+      <span class="badge badge-green">Pillar 6</span>
+      <h3>Scenario editor</h3>
+      <p>Set starting variables, era presets (Stone Age → WW2), inject events mid-sim, compare branches.</p>
+    </div>
+    <div class="card">
+      <span class="badge badge-pink">Pillar 7</span>
+      <h3>Scenario chatbot</h3>
+      <p>Local Ollama LLM integrated in the app. Describe any scenario in plain English → validated JSON → run sim → record video.</p>
+    </div>
+  </div>
+
+  <div class="info">Target: runs on Windows (C:\Users\loryr\Civilisation\Civilisation) — RTX 3070 8 GB VRAM / 48 GB RAM. GPU used for neural leaders + rendering only. Rule-based agents are CPU-bound.</div>
+
+  <button class="ask-btn" onclick="sendPrompt('Tell me more about the scenario editor and how I would compare civilisations side by side')">Tell me about the scenario editor ↗</button>
+</div>
+
+<!-- WORLD GEN -->
+<div id="panel-worldgen" class="panel">
+  <h2>World generation</h2>
+  <p class="subtitle">Procedural, seeded, reproducible. Scales from a small region (country-sized) up to a full planet.</p>
+
+  <div class="section-label">Map layers (generated in order)</div>
+  <div class="grid2">
+    <div class="card">
+      <span class="badge badge-blue">Layer 1 — Heightmap</span>
+      <h3>Terrain elevation</h3>
+      <p>Simplex / Perlin noise stacked at multiple octaves. Guarantees mountains, valleys, plains. Output: elevation grid at chosen resolution (e.g. 2,000 × 2,000 tiles to start — 10,000 × 10,000 is possible but will be chunked).</p>
+    </div>
+    <div class="card">
+      <span class="badge badge-blue">Layer 2 — Water</span>
+      <h3>Rivers & coastline</h3>
+      <p>Water flows downhill from the heightmap. Rivers form naturally. Coastlines emerge from sea-level threshold. Flood-fill to remove isolated water pools — no random ocean tiles in the middle of land.</p>
+    </div>
+    <div class="card">
+      <span class="badge badge-green">Layer 3 — Biomes</span>
+      <h3>Climate & biomes</h3>
+      <p>Temperature (latitude + altitude) × moisture (rainfall model) → biome lookup table. Produces: tundra, boreal forest, grassland, desert, tropical, wetland. No "unlivable" starting zones for civs.</p>
+    </div>
+    <div class="card">
+      <span class="badge badge-green">Layer 4 — Resources</span>
+      <h3>Resource placement</h3>
+      <p>Iron, coal, stone, wood, food (fertile land), water sources, gold. Placed semi-randomly but biome-constrained (iron near mountains, food in plains). Starting zones guaranteed to have minimum survivable resources.</p>
+    </div>
+    <div class="card">
+      <span class="badge badge-amber">Layer 5 — Habitability</span>
+      <h3>Spawn validation</h3>
+      <p>Algorithm finds valid starting tiles: not in water, not cliff, min food + water nearby, not isolated island below threshold size. Civilisations only spawn in validated zones.</p>
+    </div>
+    <div class="card">
+      <span class="badge badge-amber">Layer 6 — Metadata</span>
+      <h3>Tile data</h3>
+      <p>Each tile stores: elevation, biome, resources, ownership, buildings, population density, temperature, moisture. Used by agents every tick. Chunked for memory efficiency.</p>
+    </div>
+  </div>
+
+  <div class="section-label">Rendering</div>
+  <div class="card">
+    <h3>Top-down pixelated map view</h3>
+    <p>Pixel art style — each tile renders as a coloured pixel or small sprite (4–16px per tile depending on zoom). Biome colours match convention (green=grassland, tan=desert, white=snow, blue=water). Zoom levels: world view → country view → city view → street view. Camera follows action or can be scripted for video output.</p>
+    <ul style="margin-top: 8px;">
+      <li>Tile renderer: Pygame (prototype) → Pygame + OpenGL or Pyglet (production)</li>
+      <li>10,000 × 10,000 tiles chunked into 250 × 250 tile chunks, loaded on demand</li>
+      <li>Minimap always rendered at full world scale</li>
+    </ul>
+  </div>
+
+  <button class="ask-btn" onclick="sendPrompt('How would you handle loading a 10000x10000 tile world without running out of memory?')">How to handle a 10k×10k world in memory ↗</button>
+</div>
+
+<!-- AGENTS -->
+<div id="panel-agents" class="panel">
+  <h2>Agent AI system</h2>
+  <p class="subtitle">Hybrid architecture. Rule-based agents for the population mass (fast, scalable to thousands). Neural net agents for leaders, faction heads, generals, and key historical figures.</p>
+
+  <div class="section-label">Agent tiers</div>
+  <div class="card">
+    <span class="badge badge-gray">Tier 0 — Animals</span>
+    <h3>Wildlife agents</h3>
+    <p>Simple finite state machines: wander → flee → hunt. Prey/predator balance. Affect food supply, hunting difficulty. Very cheap — thousands on screen simultaneously. No neural component.</p>
+  </div>
+  <div class="card">
+    <span class="badge badge-blue">Tier 1 — Citizens (mass population)</span>
+    <h3>Rule-based humans with needs</h3>
+    <p>Each citizen has a needs vector: hunger, safety, shelter, belonging, status. Behaviour trees select actions: forage → hunt → cook → build → socialise → reproduce → migrate. Intelligence level gates which actions are available — a Stone Age person cannot cook if "fire" hasn't been discovered yet.</p>
+    <ul style="margin-top:8px;">
+      <li>On RTX 3070 + 48 GB RAM: 2,000–5,000 active agents per simulation is realistic</li>
+      <li>Inactive agents (sleeping, idle) run at reduced tick rate to save CPU</li>
+      <li>"Virtual population" — when pop exceeds active agent count, excess is simulated statistically</li>
+    </ul>
+  </div>
+  <div class="card">
+    <span class="badge badge-purple">Tier 2 — Leaders & factions (neural)</span>
+    <h3>Neural decision makers</h3>
+    <p>Faction leaders, military generals, traders, priests. Controlled by small neural nets (not LLMs — lightweight policy networks trained via reinforcement learning). Make high-level decisions: declare war, form alliances, research tech, tax citizens, expand borders. Max ~20–50 neural agents per simulation (GPU budget).</p>
+    <ul style="margin-top:8px;">
+      <li>Each leader network: ~100k–500k parameters (tiny by modern standards)</li>
+      <li>Input: faction state vector (resources, population, military, relations)</li>
+      <li>Output: action probabilities (expand, trade, research, war, diplomacy)</li>
+      <li>Can be pre-trained on historical scenarios or trained from scratch</li>
+    </ul>
+  </div>
+
+  <div class="section-label">Intelligence meter</div>
+  <div class="card">
+    <h3>Era-based knowledge system</h3>
+    <p>Every agent has an intelligence score (0–100) and a knowledge set. The knowledge set is a bitmask of unlocked skills. Intelligence gates learning speed; knowledge gates available actions.</p>
+    <ul style="margin-top:8px;">
+      <li><strong>0–10:</strong> Animal-level — gather, flee, basic social bonding</li>
+      <li><strong>10–25:</strong> Early human — fire, stone tools, hunting, simple shelter</li>
+      <li><strong>25–40:</strong> Tribal — agriculture, pottery, domestication, oral tradition</li>
+      <li><strong>40–60:</strong> Ancient civ — writing, bronze, irrigation, organised religion</li>
+      <li><strong>60–75:</strong> Medieval — iron, feudalism, gunpowder, navigation</li>
+      <li><strong>75–90:</strong> Industrial — steam, railways, mass production, germ theory</li>
+      <li><strong>90–100:</strong> Modern — electricity, internal combustion, radio, aviation</li>
+    </ul>
+    <p style="margin-top:8px;">Starting a sim at "WW2 Germany with double industrial output" = set all agents to ~85 intelligence, unlock WW2-era tech tree, apply +2× industrial production modifier.</p>
+  </div>
+
+  <button class="ask-btn" onclick="sendPrompt('How would the intelligence meter work for the Adam and Eve simulation starting from 0?')">How the Adam & Eve sim would work ↗</button>
+</div>
+
+<!-- SYSTEMS -->
+<div id="panel-systems" class="panel">
+  <h2>Civilisation simulation systems</h2>
+  <p class="subtitle">Every system runs every tick. They interact — food affects population, population affects military, military affects borders, borders affect trade, and so on.</p>
+
+  <div class="grid2">
+    <div class="card">
+      <span class="badge badge-green">Food & agriculture</span>
+      <h3>Sustenance system</h3>
+      <ul>
+        <li>Hunting yield per tile, fishing, foraging</li>
+        <li>Crop planting, irrigation, harvest cycles</li>
+        <li>Famine triggers, food storage mechanics</li>
+        <li>Domestication of animals (passive food)</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="badge badge-coral">Population</span>
+      <h3>Demographics</h3>
+      <ul>
+        <li>Birth rate (food surplus, safety, culture)</li>
+        <li>Death rate (disease, war, famine, age)</li>
+        <li>Migration (push/pull between regions)</li>
+        <li>Age distribution, workforce ratio</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="badge badge-amber">Technology</span>
+      <h3>Tech tree</h3>
+      <ul>
+        <li>Research points from educated population</li>
+        <li>Branching tree (military vs cultural vs industrial)</li>
+        <li>Discoveries can be shared between civs (trade) or stolen (espionage)</li>
+        <li>Era unlock gates (must have fire before cooking)</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="badge badge-coral">Military</span>
+      <h3>Warfare</h3>
+      <ul>
+        <li>Unit types per era (warriors → knights → rifles → tanks)</li>
+        <li>Territorial control, siege mechanics</li>
+        <li>Supply lines, morale, logistics</li>
+        <li>Attrition, casualties fed back to population</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="badge badge-blue">Trade & economy</span>
+      <h3>Economics</h3>
+      <ul>
+        <li>Resource surplus/deficit between civs</li>
+        <li>Trade routes (land and sea), tariffs</li>
+        <li>Currency emergence, market prices</li>
+        <li>Economic collapse / boom triggers</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="badge badge-pink">Culture & religion</span>
+      <h3>Soft power</h3>
+      <ul>
+        <li>Cultural spread through trade and conquest</li>
+        <li>Religion emergence (from fear/awe events)</li>
+        <li>Religious conflict, tolerance, conversion</li>
+        <li>Art, music, monuments as prestige metrics</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="badge badge-teal">Disease & health</span>
+      <h3>Epidemiology</h3>
+      <ul>
+        <li>Disease vectors (animals, trade routes, water)</li>
+        <li>Pandemic spread model (SIR-based)</li>
+        <li>Medicine tech reduces mortality</li>
+        <li>Historical presets: Black Death, Spanish Flu, etc.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="badge badge-amber">Climate & environment</span>
+      <h3>Long-term change</h3>
+      <ul>
+        <li>Slow climate drift over centuries</li>
+        <li>Deforestation from overbuilding</li>
+        <li>Soil depletion from over-farming</li>
+        <li>Natural disasters (drought, flood, earthquake)</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="badge badge-gray">Government & politics</span>
+      <h3>Social structure</h3>
+      <ul>
+        <li>Government type evolves (tribe → kingdom → republic)</li>
+        <li>Stability / unrest meter</li>
+        <li>Coups, revolutions, succession crises</li>
+        <li>Laws and policies affect agent behaviour</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="badge badge-purple">Diplomacy</span>
+      <h3>Inter-civ relations</h3>
+      <ul>
+        <li>Relation score between every pair of civs</li>
+        <li>Treaties, alliances, vassalage, war declarations</li>
+        <li>Betrayal mechanics, trust decay</li>
+        <li>UN-equivalent emerges at modern era</li>
+      </ul>
+    </div>
+  </div>
+
+  <button class="ask-btn" onclick="sendPrompt('How would the WW2 Germany double industrial output scenario be set up using these systems?')">How the WW2 scenario would work ↗</button>
+</div>
+
+<!-- SIMULATION ENGINE -->
+<div id="panel-simulation" class="panel">
+  <h2>Simulation engine</h2>
+  <p class="subtitle">Tick-based core. Each tick = configurable time unit (1 day, 1 month, 1 year). At 1 year/tick, 1,000 years = 1,000 ticks — runs in seconds headless.</p>
+
+  <div class="section-label">Tick system</div>
+  <div class="card">
+    <h3>Configurable time resolution</h3>
+    <p>Tick = time unit. You choose per scenario:</p>
+    <ul style="margin-top:8px;">
+      <li>1 tick = 1 day → granular events, slow but detailed (use for short dramatic scenarios)</li>
+      <li>1 tick = 1 month → balanced (best for 1,000-year runs with mid detail)</li>
+      <li>1 tick = 1 year → fastest, for statistical batch runs (1,000 simulations from Adam & Eve)</li>
+    </ul>
+    <p style="margin-top:8px;">Variable tick rate: zoom in to day-level during wars, zoom back out to year-level during peaceful centuries.</p>
+  </div>
+
+  <div class="section-label">Batch simulation (the "1,000 sims" feature)</div>
+  <div class="card">
+    <h3>Headless parallel runs</h3>
+    <p>Strip rendering entirely. Run N simulations simultaneously using Python multiprocessing. Each sim gets a unique seed + variable set. Results (population curves, tech reached, collapse events, winner) stored to JSON/SQLite. Post-process to find distributions, outliers, "what matters most" correlations.</p>
+    <ul style="margin-top:8px;">
+      <li>48 GB RAM → ~20–40 parallel headless sims comfortably</li>
+      <li>Run 1,000 sequentially in batches → hours not days</li>
+      <li>Output: heatmaps of outcomes, survival probability curves, key variable sensitivity charts</li>
+    </ul>
+  </div>
+
+  <div class="section-label">Scenario system</div>
+  <div class="card">
+    <h3>Starting conditions editor</h3>
+    <p>JSON-based scenario files you can create, save, and share. Define:</p>
+    <ul style="margin-top:8px;">
+      <li>World seed (or random)</li>
+      <li>Number of civilisations, starting positions</li>
+      <li>Per-civ attributes: population, intelligence level, resources, land area, tech era</li>
+      <li>Global modifiers: disease rate, climate stability, resource richness</li>
+      <li>Scripted events: "at year 500, trigger a plague in civ 2"</li>
+      <li>Victory / collapse conditions: first to reach modern era, last civ standing, 1,000 years survived</li>
+    </ul>
+  </div>
+
+  <div class="section-label">Save / replay system</div>
+  <div class="card">
+    <h3>Full state serialisation</h3>
+    <p>Every tick's full world state can optionally be saved (compressed). This lets you: replay any simulation as a video later, branch from any saved point ("what if I change this at year 300?"), and audit exactly what happened and why.</p>
+  </div>
+
+  <button class="ask-btn" onclick="sendPrompt('How would I set up the Adam and Eve scenario with 1000 batch simulations varying different starting conditions?')">Set up the Adam & Eve batch scenario ↗</button>
+</div>
+
+<!-- VIDEO PIPELINE -->
+<div id="panel-video" class="panel">
+  <h2>Video pipeline</h2>
+  <p class="subtitle">Automated recording of simulations as videos. Scripted cameras, overlays, and multi-scenario comparison exports — all designed for YouTube / content creation.</p>
+
+  <div class="section-label">Recording modes</div>
+  <div class="grid2">
+    <div class="card">
+      <span class="badge badge-coral">Mode 1</span>
+      <h3>Live capture</h3>
+      <p>Record the simulation as it runs in real time. Camera follows key events (wars, discoveries, city growth). Frame rate = simulation speed. Output: MP4 via FFmpeg.</p>
+    </div>
+    <div class="card">
+      <span class="badge badge-coral">Mode 2</span>
+      <h3>Replay render</h3>
+      <p>Load a saved simulation state file. Render at any speed, any camera path. Allows cinematic post-processing — add overlays, annotations, slow-mo key moments.</p>
+    </div>
+    <div class="card">
+      <span class="badge badge-coral">Mode 3</span>
+      <h3>Comparison export</h3>
+      <p>Side-by-side split-screen of 2–4 civilisations or scenarios. Synced timelines, shared overlays. Perfect for "10 civs with different starting points" videos.</p>
+    </div>
+    <div class="card">
+      <span class="badge badge-coral">Mode 4</span>
+      <h3>Stats timelapse</h3>
+      <p>For batch sim results — animated charts showing population/tech/territory curves across 1,000 simulations over time. No world view needed. Pure data visualisation export.</p>
+    </div>
+  </div>
+
+  <div class="section-label">Camera system</div>
+  <div class="card">
+    <h3>Scripted & automatic cameras</h3>
+    <ul>
+      <li>Auto-camera: follows largest battle, fastest-growing city, first discovery events</li>
+      <li>Scripted camera: keyframe paths defined in scenario file ("pan to civ 3 at year 250")</li>
+      <li>Zoom levels: world → region → city → agent level</li>
+      <li>Smooth interpolation between keyframes</li>
+      <li>Picture-in-picture: world minimap + zoomed action simultaneously</li>
+    </ul>
+  </div>
+
+  <div class="section-label">Overlay system</div>
+  <div class="card">
+    <h3>HUD & annotation layers</h3>
+    <ul>
+      <li>Year counter, civ population bars, territory size, tech era labels</li>
+      <li>Event banners: "Year 342 — The Black Death spreads to Civ 2"</li>
+      <li>Territory colour overlays (each civ a colour, borders drawn)</li>
+      <li>Resource heatmaps togglable</li>
+      <li>Configurable — different overlay sets for different video styles</li>
+    </ul>
+  </div>
+
+  <div class="info">FFmpeg handles final video encoding. Pygame or OpenGL renders frames to a buffer; FFmpeg pipes them into H.264/H.265 MP4. No third-party screen capture needed.</div>
+
+  <button class="ask-btn" onclick="sendPrompt('How would I set up the camera to automatically follow the most interesting events during a simulation?')">How auto-camera tracking works ↗</button>
+</div>
+
+<!-- SCENARIO CHATBOT -->
+<div id="panel-chatbot" class="panel">
+  <h2>Scenario chatbot</h2>
+  <p class="subtitle">Integrated chat panel in the sim app. Uses local Ollama to turn natural-language scenario descriptions into validated JSON the engine can run.</p>
+
+  <div class="section-label">Architecture</div>
+  <div class="grid2">
+    <div class="card">
+      <span class="badge badge-pink">Ollama client</span>
+      <h3>Local LLM</h3>
+      <p>HTTP calls to localhost:11434. Recommended model: qwen2.5:7b or llama3.2. Runs on RTX 3070 alongside the sim — pause chat during GPU-heavy recording to avoid VRAM contention.</p>
+    </div>
+    <div class="card">
+      <span class="badge badge-pink">JSON schema</span>
+      <h3>Scenario contract</h3>
+      <p>All scenarios validate against scenarios/schema.json. Chatbot output must pass jsonschema + semantic checks (era names, spawn bounds, event years within duration).</p>
+    </div>
+    <div class="card">
+      <span class="badge badge-pink">Conversation loop</span>
+      <h3>Multi-turn flow</h3>
+      <ul>
+        <li>User describes scenario in free text</li>
+        <li>Bot asks 1–2 clarifying questions if needed</li>
+        <li>Bot outputs JSON preview in chat panel</li>
+        <li>User clicks Confirm &amp; Run → simulation starts</li>
+        <li>On validation failure: auto-retry up to 3 times with error feedback</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="badge badge-pink">Integrated UI</span>
+      <h3>Single-window app</h3>
+      <p>Pygame map (left) + pygame_gui chat panel (right). Toolbar: Run, Pause, Record Video, Load Example, Export JSON. Ollama calls run on a background thread.</p>
+    </div>
+  </div>
+
+  <div class="section-label">End-to-end pipeline</div>
+  <div class="card">
+    <h3>Describe → Simulate → Record</h3>
+    <p>User prompt → Ollama → validated JSON → world generation (seed from JSON) → tick-based simulation → Pygame renderer with overlays → FFmpeg frame pipe → MP4. The pipeline is scenario-agnostic: any topic expressible in the schema works.</p>
+  </div>
+
+  <div class="info">Implemented in src/civilisation/chatbot/ (ollama_client, prompts, validator, conversation) and src/civilisation/app/chat_panel.py.</div>
+</div>
+
+<!-- TECH STACK -->
+<div id="panel-stack" class="panel">
+  <h2>Tech stack</h2>
+  <p class="subtitle">Python-first. Chosen for rapid iteration, excellent AI/ML library support, and strong visualisation tooling. C extensions used where speed is critical.</p>
+
+  <div class="stack-row">
+    <span class="stack-label">Python 3.11+</span>
+    <span class="stack-detail">Core language. Fast enough for simulation logic with NumPy vectorisation.</span>
+    <span class="stack-why">Best ML ecosystem, rapid dev</span>
+  </div>
+  <div class="stack-row">
+    <span class="stack-label">NumPy</span>
+    <span class="stack-detail">Tile grid storage, vectorised agent stats updates, batch maths.</span>
+    <span class="stack-why">10–100× faster than pure Python loops</span>
+  </div>
+  <div class="stack-row">
+    <span class="stack-label">Pygame / Pygame-CE</span>
+    <span class="stack-detail">Rendering window, tile drawing, camera, input handling.</span>
+    <span class="stack-why">Simple, well documented, fast enough for 2D pixel maps</span>
+  </div>
+  <div class="stack-row">
+    <span class="stack-label">PyTorch</span>
+    <span class="stack-detail">Neural net leaders. Small policy networks trained with RL (PPO algorithm).</span>
+    <span class="stack-why">RTX 3070 CUDA support, flexible</span>
+  </div>
+  <div class="stack-row">
+    <span class="stack-label">Stable Baselines 3</span>
+    <span class="stack-detail">RL training framework for leader agents. Pre-built PPO, SAC, DQN.</span>
+    <span class="stack-why">Saves months of RL boilerplate</span>
+  </div>
+  <div class="stack-row">
+    <span class="stack-label">noise / opensimplex</span>
+    <span class="stack-detail">Procedural terrain generation (Simplex noise, multi-octave).</span>
+    <span class="stack-why">Gold standard for terrain gen</span>
+  </div>
+  <div class="stack-row">
+    <span class="stack-label">SQLite + SQLAlchemy</span>
+    <span class="stack-detail">Simulation state storage, batch run results, save/load system.</span>
+    <span class="stack-why">Zero-config, file-based, fast reads</span>
+  </div>
+  <div class="stack-row">
+    <span class="stack-label">FFmpeg (subprocess)</span>
+    <span class="stack-detail">Video encoding. Pygame frames → pipe → FFmpeg → MP4.</span>
+    <span class="stack-why">Industry standard, free, GPU-accelerated encode on RTX 3070</span>
+  </div>
+  <div class="stack-row">
+    <span class="stack-label">Matplotlib / Plotly</span>
+    <span class="stack-detail">Batch sim result charts, population curves, outcome heatmaps.</span>
+    <span class="stack-why">Plotly for interactive, Matplotlib for static export</span>
+  </div>
+  <div class="stack-row">
+    <span class="stack-label">multiprocessing / Ray</span>
+    <span class="stack-detail">Parallel batch sim runs. Ray for distributed scheduling if scaling up.</span>
+    <span class="stack-why">Full CPU utilisation on 48 GB RAM system</span>
+  </div>
+
+  <div class="stack-row">
+    <span class="stack-label">Ollama + httpx</span>
+    <span class="stack-detail">Local LLM for scenario chatbot. JSON mode + schema validation retry loop.</span>
+    <span class="stack-why">Private, free, runs on your GPU</span>
+  </div>
+  <div class="stack-row">
+    <span class="stack-label">pygame-gui</span>
+    <span class="stack-detail">Integrated chat panel, buttons, text entry in the sim window.</span>
+    <span class="stack-why">Native to Pygame render loop</span>
+  </div>
+  <div class="stack-row">
+    <span class="stack-label">jsonschema</span>
+    <span class="stack-detail">Validates chatbot output and example scenarios against schema.json.</span>
+    <span class="stack-why">Reliable structured output</span>
+  </div>
+
+  <div class="warn">Avoid Pygame for any window larger than ~1920×1080 at high frame rates — use ModernGL or Pyglet if you need GPU-accelerated tile rendering at 4K. For now, start with Pygame-CE (community edition) which is faster than original Pygame.</div>
+
+  <button class="ask-btn" onclick="sendPrompt('What would the folder structure for this project look like?')">Show me the project folder structure ↗</button>
+</div>
+
+<!-- BUILD PHASES -->
+<div id="panel-phases" class="panel">
+  <h2>Build phases</h2>
+  <p class="subtitle">Recommended order. Each phase produces something playable / recordable before moving on. No big-bang development.</p>
+
+  <div class="timeline">
+    <div class="t-item">
+      <h4>Phase 0 — Bootstrap (week 1) ✓</h4>
+      <p>Python package, scenario JSON schema, 3 examples, validator tests, integrated app shell.</p>
+    </div>
+    <div class="t-item">
+      <h4>Phase 1 — World generation (weeks 1–3) ✓</h4>
+      <p>Heightmap → biomes → resources → tile renderer. Chunked 2000×2000 world, seeded from scenario JSON.</p>
+    </div>
+    <div class="t-item">
+      <h4>Phase 2 — Basic agents (weeks 4–6) ✓</h4>
+      <p>Rule-based citizens with needs, behaviour selection, intelligence gating, virtual population.</p>
+    </div>
+    <div class="t-item">
+      <h4>Phase 3 — Core systems (weeks 7–12)</h4>
+      <p>Food, population, basic tech tree, shelter building. Agents form settlements. Simple faction emerges when pop > threshold.</p>
+    </div>
+    <div class="t-item">
+      <h4>Phase 4 — Video pipeline MVP (weeks 13–15) ✓</h4>
+      <p>FFmpeg live capture, overlays (minimal/youtube/documentary), auto-camera, Record button in app.</p>
+    </div>
+    <div class="t-item">
+      <h4>Phase 5 — Scenario chatbot (weeks 13–15) ✓</h4>
+      <p>Ollama integration, system prompt with schema + examples, jsonschema validation, multi-turn conversation, Confirm &amp; Run in integrated UI.</p>
+    </div>
+    <div class="t-item">
+      <h4>Phase 6 — Neural leaders (weeks 16–22)</h4>
+      <p>PyTorch policy networks for faction leaders. War/peace/trade decisions trained via headless batch runs.</p>
+    </div>
+    <div class="t-item">
+      <h4>Phase 7 — Full systems (weeks 23–32)</h4>
+      <p>Disease, climate, culture, religion, diplomacy, government, trade routes. Era progression Stone Age → Industrial.</p>
+    </div>
+    <div class="t-item">
+      <h4>Phase 8 — Video pipeline full (weeks 33–36) ✓</h4>
+      <p>Replay render from compressed tick saves, 2–4 panel comparison export, batch stats timelapse via Matplotlib.</p>
+    </div>
+    <div class="t-item">
+      <h4>Phase 9 — Batch sim + analytics (weeks 37–40) ✓</h4>
+      <p>Headless multiprocessing batch runs, outcome collection. Stats timelapse exporter for distribution charts.</p>
+    </div>
+  </div>
+
+  <div class="info" style="margin-top: 16px;">Timeline assumes part-time development (~10–15 hrs/week). Full-time would be roughly half. Phase 1–3 is where 80% of the architectural decisions get locked in — don't rush it.</div>
+
+  <button class="ask-btn" onclick="sendPrompt('Can you start writing the Phase 1 code for world generation?')">Start writing Phase 1 code ↗</button>
+</div>
+
+</div>
+<script>
+function show(id) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('panel-' + id).classList.add('active');
+  event.target.classList.add('active');
+}
+</script>
+</body>
+</html>
